@@ -1,16 +1,17 @@
+import Card from "../components/Card";
 import { useProducts } from "../context/ProductsContext";
 import styles from "./ProductsPage.module.css";
 
 function ProductsPage() {
+    
     const products = useProducts();
-    console.log(products);
 
   return (
     <div className={styles.container} >
         <div  className={styles.product}>
             {!products.length && (<p>Loading...</p>)}
             {products.map((product)=> (
-                <p key={product.id} >{product.title}</p>
+                <Card key={product.id} data = {product} />
             )) }
         </div>
         <div>Sidebar</div>
