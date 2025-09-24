@@ -3,9 +3,11 @@ import ProductsPage from "./pages/ProductsPage"
 import DetailsPage from "./pages/DetailsPage"
 import CheckoutPage from "./pages/CheckoutPage"
 import PageNotFound from "./pages/404"
+import ProductProvider from "./context/ProductsContext"
 
 function App() {
   return (
+    <ProductProvider>
     <Routes>
       <Route path="/" element = {<Navigate to="/products"  replace />} />
       <Route path="/products" element = {<ProductsPage/>} />
@@ -13,6 +15,7 @@ function App() {
       <Route path="/checkout" element = {<CheckoutPage/>} />
       <Route path="/*" element = {<PageNotFound/>} />
     </Routes>
+    </ProductProvider>
   )
 }
 
