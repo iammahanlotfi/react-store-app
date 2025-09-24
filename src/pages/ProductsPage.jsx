@@ -4,6 +4,8 @@ import Loader from "../components/Loader";
 import { useProducts } from "../context/ProductsContext";
 import styles from "./ProductsPage.module.css";
 import { useState } from "react";
+import { FaListUl } from "react-icons/fa6";
+import { BiCategory } from "react-icons/bi";
 
 function ProductsPage() {
 
@@ -13,8 +15,17 @@ function ProductsPage() {
 
     const searchHandler = ()=> { 
         console.log("search") ;
+
+    }
+
+    const categoryHandler = (event) => { 
+        const { tagName } = event.target ; 
+        const category = event.target.innerText.toLowerCase(); 
+        
+        if(tagName !== "LI") return ; 
         
     }
+
   return (
     <>
     <div>
@@ -31,7 +42,21 @@ function ProductsPage() {
                 <Card key={product.id} data = {product} />
             )) }
         </div>
-        <div>Sidebar</div>
+
+        <div>
+            <div>
+                <FaListUl/>
+                <p>Categories</p>
+            </div>
+            <ul onClick={categoryHandler} >
+                <li>All</li>
+                <li>Electronics</li>
+                <li>Jewelery</li>
+                <li>Men's Clothing</li>
+                <li>Women's Clothing</li>
+            </ul>
+        </div>
+
     </div>
     </>
   )
