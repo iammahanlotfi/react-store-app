@@ -5,7 +5,8 @@ import { useProducts } from "../context/ProductsContext";
 import styles from "./ProductsPage.module.css";
 import { useEffect, useState } from "react";
 import { FaListUl } from "react-icons/fa6";
-import { filterProducts, searchProducts } from "../helper/helper";
+import { createQueryObject, filterProducts, searchProducts } from "../helper/helper";
+import { useSearchParams } from "react-router-dom";
 
 function ProductsPage() {
 
@@ -13,9 +14,11 @@ function ProductsPage() {
     
     const [displayed , setDisplayed] = useState([]) ; 
     
-    const [serach , setSearch] = useState("");
+    const [search , setSearch] = useState("");
 
     const [query , setQuery] = useState({});
+
+    const [searchParams , setSearchParams] = useSearchParams();
 
     useEffect(() => {
         setDisplayed(products) ;
@@ -23,7 +26,8 @@ function ProductsPage() {
     } , [products]); 
 
     useEffect(() => { 
-        let finalProducts = searchProducts(products , query.serach);
+        setSearchParams(query)
+        let finalProducts = searchProducts(products , query.search);
 
         finalProducts = filterProducts(finalProducts , query.category);
         
@@ -32,21 +36,23 @@ function ProductsPage() {
     } , [query])
 
     const searchHandler = ()=> { 
-        setQuery(query => ({ ...query , serach }));
+        setQuery((query) => createQueryObject(query , { search }));
     }
+
+    
 
     const categoryHandler = (event) => { 
         const { tagName } = event.target ; 
         const category = event.target.innerText.toLowerCase(); 
         
         if(tagName !== "LI") return ;
-        setQuery(query => ({ ...query, category })) ;
+        setQuery((query) => createQueryObject(query , { category })) ;
     }
 
   return (
     <>
     <div>
-        <input type="text" placeholder="Search..." value={serach} onChange={e => setSearch(e.target.value.toLowerCase().trim())} />
+        <input type="text" placeholder="Search..." value={search} onChange={e => setSearch(e.target.value.toLowerCase().trim())} />
         <button onClick={searchHandler} > 
             <ImSearch/>
         </button>    
