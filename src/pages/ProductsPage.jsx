@@ -5,6 +5,7 @@ import { useProducts } from "../context/ProductsContext";
 import styles from "./ProductsPage.module.css";
 import { useEffect, useState } from "react";
 import { FaListUl } from "react-icons/fa6";
+import { filterProducts, searchProducts } from "../helper/helper";
 
 function ProductsPage() {
 
@@ -22,8 +23,12 @@ function ProductsPage() {
     } , [products]); 
 
     useEffect(() => { 
-        console.log(query) ; 
+        let finalProducts = searchProducts(products , query.serach);
+
+        finalProducts = filterProducts(finalProducts , query.category);
         
+        setDisplayed(finalProducts); 
+
     } , [query])
 
     const searchHandler = ()=> { 
