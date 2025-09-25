@@ -3,15 +3,23 @@ import Card from "../components/Card";
 import Loader from "../components/Loader";
 import { useProducts } from "../context/ProductsContext";
 import styles from "./ProductsPage.module.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaListUl } from "react-icons/fa6";
 import { BiCategory } from "react-icons/bi";
 
 function ProductsPage() {
 
     const products = useProducts();
+    
+    const [displayed , setDisplayed] = useState([]) ; 
+
 
     const [serach , setSearch] = useState("");
+
+    useEffect(() => {
+        setDisplayed(products) ;
+        
+    } , [products])
 
     const searchHandler = ()=> { 
         console.log("search") ;
@@ -37,8 +45,8 @@ function ProductsPage() {
 
     <div className={styles.container} >
         <div  className={styles.product}>
-            {!products.length && <Loader/>}
-            {products.map((product)=> (
+            {!displayed.length && <Loader/>}
+            {displayed.map((product)=> (
                 <Card key={product.id} data = {product} />
             )) }
         </div>
