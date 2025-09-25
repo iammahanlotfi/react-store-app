@@ -5,33 +5,37 @@ import { useProducts } from "../context/ProductsContext";
 import styles from "./ProductsPage.module.css";
 import { useEffect, useState } from "react";
 import { FaListUl } from "react-icons/fa6";
-import { BiCategory } from "react-icons/bi";
 
 function ProductsPage() {
 
     const products = useProducts();
     
     const [displayed , setDisplayed] = useState([]) ; 
-
-
+    
     const [serach , setSearch] = useState("");
+
+    const [query , setQuery] = useState({});
 
     useEffect(() => {
         setDisplayed(products) ;
         
-    } , [products])
+    } , [products]); 
+
+    useEffect(() => { 
+        console.log(query) ; 
+        
+    } , [query])
 
     const searchHandler = ()=> { 
-        console.log("search") ;
-
+        setQuery(query => ({ ...query , serach }));
     }
 
     const categoryHandler = (event) => { 
         const { tagName } = event.target ; 
         const category = event.target.innerText.toLowerCase(); 
         
-        if(tagName !== "LI") return ; 
-        
+        if(tagName !== "LI") return ;
+        setQuery(query => ({ ...query, category })) ;
     }
 
   return (
