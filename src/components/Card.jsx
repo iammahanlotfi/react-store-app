@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { shortenText } from "../helper/helper";
 import styles from "./Card.module.css";
 import { useCart } from "../context/CartContext";
-
+import { MdDeleteOutline } from "react-icons/md";
+import { productQuantity } from "../helper/helper";
 
 function Card({data}) {
 
@@ -11,10 +12,10 @@ function Card({data}) {
     
     const [state , dispatch] = useCart() ; 
 
-    console.log(state) ; 
-
-    const clickHandler =() => { 
-        dispatch({type : "REMOVE_ITEM" , payload: data })
+    const quantity = productQuantity(state, id) ; 
+    
+    const clickHandler =(type) => { 
+        dispatch({ type , payload: data })
     }
 
   return (
@@ -27,10 +28,29 @@ function Card({data}) {
                 <TbListDetails/>
             </Link>
             <div>
-            <button onClick={clickHandler} >
+
+                {quantity === 1 && (<button onClick={() => clickHandler("REMOVE_ITEM")} >
+                <MdDeleteOutline/>
+                    </button>)}
+
+                {quantity > 1 && (
+                <button onClick={() => clickHandler("DECREASE")} >
+                    -
+                </button>
+                )} 
+
+                {!!quantity && (<span>{quantity}</span>)}
+                
+            {quantity === 0 ? (
+                <button onClick={() => clickHandler("ADD_ITEM")} >
                 <TbShoppingBagCheck/>
-            </button>   
-        </div>
+            </button>
+            ): (
+                <button onClick={() => clickHandler("INCREASE")} >
+                +
+                </button>
+            )}
+            </div>
         </div>
     </div>
   )
