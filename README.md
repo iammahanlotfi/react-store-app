@@ -1,16 +1,33 @@
-# React + Vite
+# React Shop Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple e-commerce project built with **React**.
+It includes product listing, search, filtering, categories, cart management, and routing between pages.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* Initial project structure with **React**
+* Routing with **react-router-dom**
+* API requests with **axios** (configured globally)
+* Global state management using **Context API** + **useReducer**
+* Custom hooks (e.g., `useCart`)
+* Product listing and product details page
+* Search and multi-step filtering
+* Category-based product browsing
+* Cart page with add/remove/update quantity
+* Cart sidebar
+* Layout with header/sidebar
+* Loader component for async states
+* Styled components such as `Card`, `SearchBox`, `Sidebar`
+* Query strings for search & category filters
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* [React](https://react.dev/) – UI library
+* [react-router-dom](https://reactrouter.com/) – Client-side routing
+* [Axios](https://axios-http.com/) – HTTP requests
+* Context API + useReducer – State management
+* CSS / Custom styling – For layout and components
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Made with ❤️ using React
+
