@@ -1,5 +1,7 @@
 import BasketCard from "../components/BasketCard";
+import BasketSidebar from "../components/BasketSidebar";
 import {useCart} from "../context/CartContext"
+import styles from "./CheckoutPage.module.css"
 
 function CheckoutPage() {
   const [state , dispatch] = useCart() ;
@@ -8,9 +10,18 @@ function CheckoutPage() {
     dispatch({ type, payload }) ;
   }
 
+  if(!state.itemsCounter) { 
+    return (
+      <div className={styles.container} >
+        <p style={{"marginLeft" : "10px"}} >Empty</p>
+      </div>
+    )
+  }
+
   return (
-    <div>
-      <div>
+    <div className={styles.container} >
+      <BasketSidebar state = {state} clickHandler = {clickHandler} />
+      <div className={styles.products} >
         {state.selectedItems.map((product) =>(
           <BasketCard key={product.id} data = {product} clickHandler = {clickHandler} />
         ))}
