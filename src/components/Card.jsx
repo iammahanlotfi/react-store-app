@@ -2,7 +2,7 @@ import { TbListDetails  , TbShoppingBagCheck} from "react-icons/tb";
 import { Link } from "react-router-dom";
 import { shortenText } from "../helper/helper";
 import styles from "./Card.module.css";
-import { useCart } from "../context/CartContext";
+// import { useCart } from "../context/CartContext";
 import { MdDeleteOutline } from "react-icons/md";
 import { productQuantity } from "../helper/helper";
 
@@ -10,12 +10,13 @@ function Card({data}) {
 
     const {id , title , image , price} = data ; 
     
-    const [state , dispatch] = useCart() ; 
+    // const [state , dispatch] = useCart() ; 
 
-    const quantity = productQuantity(state, id) ; 
+    // const quantity = productQuantity(state, id) ; 
+    const quantity = 0 ; 
     
     const clickHandler =(type) => { 
-        dispatch({ type , payload: data })
+        // dispatch({ type , payload: data })
     }
 
   return (
