@@ -39,11 +39,10 @@ const getInitialQuery = searchParams => {
     return(query);
 
 }
-
-const sumPrice = products => { 
+const sumQuantity = products => { 
     return products.reduce((counter, product)  => counter + product.quantity , 0);
 }
-const sumQuantity = products => { 
+const sumPrice = products => { 
     return products.reduce(( total , product) =>  total + product.price * product.quantity , 0 ).toFixed(2);
 }
 
