@@ -1,23 +1,28 @@
 import { useParams } from "react-router-dom"
-import { useProductDetails } from "../context/ProductsContext";
 import Loader from "../components/Loader";
 import { Link } from "react-router-dom";
 import { SiOpenproject } from "react-icons/si";
 import { IoMdPricetag } from "react-icons/io";
 import { FaArrowLeft } from "react-icons/fa";
 import styles from "./DetailsPage.module.css" ; 
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { fetchProducts } from "../features/product/productSlice";
 
 function DetailsPage() {
 
   const {id} = useParams() ;
+  const dispatch = useDispatch() ;
 
-  const productDetails = useProductDetails(+id) ;
+  useEffect(() => { 
+    dispatch(fetchProducts()) ; 
+
+  } , []) ; 
+
+  const productDetails = useSelector((store) => store.product.products.find((item) => item.id === +id)) ;
 
   if(!productDetails) return <Loader/>
-
-  console.log(productDetails);
-
-
+  
   return (
     <div className={styles.container} >
       <img src={productDetails.image} alt={productDetails.title} />
