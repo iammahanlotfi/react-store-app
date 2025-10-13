@@ -7,12 +7,15 @@ import {filterProducts, getInitialQuery, searchProducts } from "../helper/helper
 import { useSearchParams } from "react-router-dom";
 import SearchBox from "../components/SearchBox";
 import Sidebar from "../components/Sidebar";
+import { fetchProducts } from "../features/product/productSlice";
+import { useSelector , useDispatch } from "react-redux";
 
 function ProductsPage() {
 
-    // const products = useProducts();
-    const products = [];
+    const dispatch = useDispatch() ; 
     
+    const {products , loading} = useSelector((store) => store.product) ; 
+      
     const [displayed , setDisplayed] = useState([]) ; 
     
     const [search , setSearch] = useState("");
@@ -20,6 +23,10 @@ function ProductsPage() {
     const [query , setQuery] = useState({});
 
     const [searchParams , setSearchParams] = useSearchParams();
+
+    useEffect(() =>{
+        dispatch(fetchProducts()); 
+    } , [])
 
     useEffect(() => {
         setDisplayed(products) ;
@@ -45,7 +52,7 @@ function ProductsPage() {
     <SearchBox search = {search} setSearch = {setSearch} setQuery = {setQuery} />
     <div className={styles.container} >
         <div  className={styles.product}>
-            {!displayed.length && <Loader/>}
+            {loading && <Loader/>}
             {displayed.map((product)=> (
                 <Card key={product.id} data = {product} />
             )) }
