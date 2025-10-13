@@ -29,14 +29,14 @@ const cartSlice = createSlice({
         },
         increase : (state , action) => { 
             const increaseIndex = state.selectedItems.findIndex((item)=> item.id === action.payload.id); 
-            state.selectedItems[increaseIndex] ++ ; 
+            state.selectedItems[increaseIndex].quantity ++ ; 
             state.total = sumPrice(state.selectedItems); 
             state.itemsCounter = sumQuantity(state.selectedItems);     
         },
         
         decrease : (state , action) => { 
             const decreaseIndex = state.selectedItems.findIndex((item)=> item.id === action.payload.id); 
-            state.selectedItems[decreaseIndex] -- ; 
+            state.selectedItems[decreaseIndex].quantity -- ; 
             state.total = sumPrice(state.selectedItems); 
             state.itemsCounter = sumQuantity(state.selectedItems);     
         },
