@@ -2,22 +2,20 @@ import { TbListDetails  , TbShoppingBagCheck} from "react-icons/tb";
 import { Link } from "react-router-dom";
 import { shortenText } from "../helper/helper";
 import styles from "./Card.module.css";
-// import { useCart } from "../context/CartContext";
 import { MdDeleteOutline } from "react-icons/md";
 import { productQuantity } from "../helper/helper";
+import { useDispatch, useSelector } from "react-redux";
+import { addItem, decrease, increase, removeItem } from "../features/cart/cartSlice";
 
 function Card({data}) {
 
     const {id , title , image , price} = data ; 
-    
-    // const [state , dispatch] = useCart() ; 
+     
+    const state = useSelector((store) => store.cart) ; 
 
-    // const quantity = productQuantity(state, id) ; 
-    const quantity = 0 ; 
-    
-    const clickHandler =(type) => { 
-        // dispatch({ type , payload: data })
-    }
+    const dispatch = useDispatch(); 
+
+    const quantity = productQuantity(state, id) ; 
 
   return (
     <div className={styles.card} >
@@ -30,12 +28,12 @@ function Card({data}) {
             </Link>
             <div>
 
-                {quantity === 1 && (<button onClick={() => clickHandler("REMOVE_ITEM")} >
+                {quantity === 1 && (<button onClick={() => dispatch(removeItem(data))} >
                 <MdDeleteOutline/>
                     </button>)}
 
                 {quantity > 1 && (
-                <button onClick={() => clickHandler("DECREASE")} >
+                <button onClick={() => dispatch(decrease(data))} >
                     -
                 </button>
                 )} 
@@ -43,11 +41,11 @@ function Card({data}) {
                 {!!quantity && (<span>{quantity}</span>)}
                 
             {quantity === 0 ? (
-                <button onClick={() => clickHandler("ADD_ITEM")} >
+                <button onClick={() => dispatch(addItem(data))} >
                 <TbShoppingBagCheck/>
             </button>
             ): (
-                <button onClick={() => clickHandler("INCREASE")} >
+                <button onClick={() => dispatch(increase(data))} >
                 +
                 </button>
             )}
