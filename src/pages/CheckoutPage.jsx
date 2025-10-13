@@ -7,7 +7,8 @@ import styles from "./CheckoutPage.module.css"
 function CheckoutPage() {
 
   const state = useSelector((store) => store.cart) ; 
-  
+  console.log(state);
+
   if(!state.itemsCounter) { 
     return (
       <div className={styles.container} >
@@ -18,7 +19,9 @@ function CheckoutPage() {
 
   return (
     <div className={styles.container} >
-      <BasketSidebar state = {state}  />
+      {state.itemsCounter > 0 ? (<BasketSidebar state={state} />) : (<div>
+        <p style={{"marginLeft" : "10px"}} >Empty</p>
+      </div>)}
       <div className={styles.products} >
         {state.selectedItems.map((product) =>(
           <BasketCard key={product.id} data = {product}  />
