@@ -1,12 +1,19 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { sumPrice, sumQuantity } from "../../helper/helper";
 
-const initialState = {
+const saveCart = JSON.parse(localStorage.getItem("cartState")) ; 
+
+const initialState = saveCart || {
     selectedItems : [] , 
     itemsCounter : 0 , 
     total : 0, 
     checkout : false ,
 };
+
+const saveToLocalStorage = (state) => { 
+    localStorage.setItem("cartState" , JSON.stringify(state)) ; 
+};
+
 
 const cartSlice = createSlice({
     name : "cart" ,
@@ -17,7 +24,8 @@ const cartSlice = createSlice({
                 state.selectedItems.push({...action.payload , quantity : 1}) ; 
                 state.total = sumPrice(state.selectedItems) ;
                 state.itemsCounter = sumQuantity(state.selectedItems) ; 
-                state.checkout = false ;  
+                state.checkout = false ;
+                saveToLocalStorage(state) ;   
             }
         }, 
 
@@ -25,26 +33,30 @@ const cartSlice = createSlice({
             const newSelectedItems = state.selectedItems.filter((item) => item.id !== action.payload.id) ;
             state.selectedItems = newSelectedItems ; 
             state.total = sumPrice(state.selectedItems) ; 
-            state.itemsCounter = sumQuantity(state.selectedItems); 
+            state.itemsCounter = sumQuantity(state.selectedItems);
+            saveToLocalStorage(state) ; 
         },
         increase : (state , action) => { 
             const increaseIndex = state.selectedItems.findIndex((item)=> item.id === action.payload.id); 
             state.selectedItems[increaseIndex].quantity ++ ; 
             state.total = sumPrice(state.selectedItems); 
-            state.itemsCounter = sumQuantity(state.selectedItems);     
+            state.itemsCounter = sumQuantity(state.selectedItems);
+            saveToLocalStorage(state);      
         },
         
         decrease : (state , action) => { 
             const decreaseIndex = state.selectedItems.findIndex((item)=> item.id === action.payload.id); 
             state.selectedItems[decreaseIndex].quantity -- ; 
             state.total = sumPrice(state.selectedItems); 
-            state.itemsCounter = sumQuantity(state.selectedItems);     
+            state.itemsCounter = sumQuantity(state.selectedItems);
+            saveToLocalStorage(state);     
         },
         checkout : (state) => { 
             state.selectedItems = []; 
             state.checkout = true ;
             state.total = 0 ;
             state.itemsCounter = 0 ;
+            saveToLocalStorage(state); 
         },
     },
 });
